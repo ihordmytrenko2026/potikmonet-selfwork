@@ -1,0 +1,56 @@
+name: Validate and publish selfwork
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: selfwork-pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: unzip -o potik-monet-release.zip -d source
+      - run: npm install --ignore-scripts && npm test && npm run build
+        working-directory: source
+      - name: Stage public files
+        run: |
+          mkdir dist
+          cp -r source/assets source/css source/js source/*.html source/*.css source/lab10.js dist/
+      - name: Audit home and simulator
+        run: |
+          mkdir evidence
+          python3 -m http.server 8000 --directory dist &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8000/ -o /dev/null && break; sleep 1; done
+          for item in index simulator; do
+            npx --yes lighthouse@12.8.2 "http://127.0.0.1:8000/$item.html" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=html --output=json --output-path="evidence/$item"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-selfwork
+          path: evidence/
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4
