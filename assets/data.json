@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Подушка безпеки",
+    "saved": 12000,
+    "target": 66000,
+    "monthly": 4500,
+    "icon": "assets/icons/icon_bank.svg"
+  },
+  {
+    "name": "Новий ноутбук",
+    "saved": 12000,
+    "target": 48000,
+    "monthly": 3000,
+    "icon": "assets/icons/icon_security.svg"
+  },
+  {
+    "name": "Подорож Україною",
+    "saved": 5400,
+    "target": 18000,
+    "monthly": 2100,
+    "icon": "assets/icons/icon_slider.svg"
+  },
+  {
+    "name": "Професійний курс",
+    "saved": 3000,
+    "target": 15000,
+    "monthly": 2000,
+    "icon": "assets/icons/icon_bank.svg"
+  },
+  {
+    "name": "Ремонт кімнати",
+    "saved": 24000,
+    "target": 60000,
+    "monthly": 4000,
+    "icon": "assets/icons/icon_security.svg"
+  },
+  {
+    "name": "Велосипед",
+    "saved": 4800,
+    "target": 24000,
+    "monthly": 2400,
+    "icon": "assets/icons/icon_slider.svg"
+  }
+]

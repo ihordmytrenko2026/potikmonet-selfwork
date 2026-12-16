@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/theme.js"></script><meta name="description" content="Залиш відгук про симулятор або запропонуй ідею для проєкту.">
+    <meta name="theme-color" content="#090809">
+    <title>Допоможи зробити «Потік монет» кращим | Потік монет</title>
+    <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="site.css">
+    <link rel="canonical" href="https://potikmonet-selfwork.netlify.app/contact.html"><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Потік монет"><meta property="og:title" content="Допоможи зробити «Потік монет» кращим"><meta property="og:description" content="Залиш відгук про симулятор або запропонуй ідею для проєкту."><meta property="og:url" content="https://potikmonet-selfwork.netlify.app/contact.html"><meta property="og:image" content="https://potikmonet-selfwork.netlify.app/assets/images/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Золоті монети на темному тлі"><meta name="twitter:card" content="summary_large_image"><script src="assets/js/validation.js" defer></script><script src="js/analytics-config.js" defer></script><script src="js/analytics.js" defer></script></head>
+  <body class="bg-background font-sans leading-relaxed text-ink antialiased">
+    <a class="skip-link" href="#main">Перейти до основного вмісту</a>
+    <header id="site-header" class="page-header">
+        <a class="page-brand" href="index.html">
+          <img src="assets/icons/logo.svg" alt="" width="54" height="36"> <span>Потік монет</span>
+        </a>
+        <nav aria-label="Основна навігація"><ul class="page-nav"><li><a href="index.html">Головна</a></li><li><a href="simulator.html">Симулятор</a></li><li><a href="goals.html">Цілі</a></li><li><a href="guide.html">Довідка</a></li><li><a href="contact.html" aria-current="page">Контакти</a></li></ul></nav>
+        <button type="button" id="theme-toggle" class="theme-toggle dark:ring-1 dark:ring-white/30" aria-label="Темна тема" aria-pressed="false"><span aria-hidden="true"></span></button>
+      </header><main tabindex="-1" id="main">
+      <section id="feedback" class="border-t border-line px-5 py-12 md:py-16 page-lead" aria-labelledby="feedbackTitle">
+        <div class="mx-auto max-w-[860px]">
+          <p class="text-sm font-semibold uppercase tracking-wider text-primary">Зворотний зв’язок</p>
+          <h1 id="feedbackTitle" class="mt-3 text-3xl font-bold md:text-4xl">Допоможи зробити «Потік монет» кращим</h1>
+          <p id="feedbackIntro" class="mt-4 max-w-2xl text-muted">Маєш запитання про симулятор або ідею для нової функції? Заповни навчальну форму. Усі поля зі зірочкою — обов’язкові.</p>
+          <p class="mt-2 text-sm text-muted">На Netlify форма надсилає повідомлення. У локальному перегляді доступна перевірка введення.</p>
+          <form id="feedbackForm" class="mt-8 rounded-3xl border border-line bg-surface p-5 md:p-8" aria-describedby="feedbackIntro" novalidate name="feedback" method="post" action="contact.html" data-netlify="true" data-netlify-honeypot="website">
+            <input type="hidden" name="form-name" value="feedback"><p hidden><label>Службове поле <input name="website" tabindex="-1" autocomplete="off"></label></p><div class="grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2">
+              <div class="min-w-0">
+                <label for="username" class="mb-2 block text-sm font-semibold">Ім’я <span aria-hidden="true">*</span></label>
+                <input id="username" name="username" type="text" autocomplete="name" class="feedback-control min-h-12 w-full min-w-0 rounded-xl border border-boundary bg-background px-4 py-3 text-base text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" required minlength="2" maxlength="80" aria-describedby="usernameHint usernameError">
+                <p id="usernameHint" class="mt-2 text-xs text-muted">Не менше 2 символів.</p>
+                <p id="usernameError" class="feedback-error mt-2 text-sm" aria-live="polite" hidden></p>
+              </div>
+              <div class="min-w-0">
+                <label for="email" class="mb-2 block text-sm font-semibold">Електронна пошта <span aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" class="feedback-control min-h-12 w-full min-w-0 rounded-xl border border-boundary bg-background px-4 py-3 text-base text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" required maxlength="254" aria-describedby="emailHint emailError">
+                <p id="emailHint" class="mt-2 text-xs text-muted">Наприклад, user@example.com.</p>
+                <p id="emailError" class="feedback-error mt-2 text-sm" aria-live="polite" hidden></p>
+              </div>
+              <div class="min-w-0 md:col-span-2">
+                <label for="phone" class="mb-2 block text-sm font-semibold">Номер телефону </label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" class="feedback-control min-h-12 w-full min-w-0 rounded-xl border border-boundary bg-background px-4 py-3 text-base text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" inputmode="tel" aria-describedby="phoneHint phoneError">
+                <p id="phoneHint" class="mt-2 text-xs text-muted">Необов’язково. Формат +380 і 9 цифр.</p>
+                <p id="phoneError" class="feedback-error mt-2 text-sm" aria-live="polite" hidden></p>
+              </div>
+              <div class="min-w-0 md:col-span-2">
+                <label for="message" class="mb-2 block text-sm font-semibold">Повідомлення <span aria-hidden="true">*</span></label>
+                <textarea id="message" name="message" rows="4" minlength="10" maxlength="2000" class="feedback-control min-h-12 w-full min-w-0 rounded-xl border border-boundary bg-background px-4 py-3 text-base text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus resize-y" required aria-describedby="messageHint messageError"></textarea>
+                <p id="messageHint" class="mt-2 text-xs text-muted">Від 10 до 2000 символів. Не вказуй паролі або банківські дані.</p>
+                <p id="messageError" class="feedback-error mt-2 text-sm" aria-live="polite" hidden></p>
+              </div>
+              <div class="md:col-span-2">
+                <div class="flex items-start gap-3">
+                  <input id="agreement" name="agreement" type="checkbox" class="mt-1 h-5 w-5 shrink-0 accent-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" required aria-describedby="agreementError">
+                  <label for="agreement" class="text-sm">Я погоджуюся з <a href="#privacy" class="privacy-link underline underline-offset-4">політикою конфіденційності</a> навчальної форми.</label>
+                </div>
+                <p id="agreementError" class="feedback-error mt-2 text-sm" aria-live="polite" hidden></p>
+              </div>
+            </div>
+            <button id="feedbackSubmit" class="mt-6 min-h-12 w-full rounded-xl bg-primary px-6 py-3 font-semibold text-background transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus md:w-auto" type="submit">Надіслати</button>
+            <p id="feedbackStatus" class="mt-3 text-sm text-muted" role="status" aria-live="polite"></p>
+          </form>
+          <details id="privacy" class="mt-5 rounded-xl border border-line p-4 text-sm text-muted">
+            <summary class="min-h-11 cursor-pointer text-ink">Політика конфіденційності навчальної форми</summary>
+            <p class="mt-3">Після підтвердження форми на Netlify надіслані дані доступні команді проєкту для опрацювання відгуку. Телефон можна залишити порожнім. Розрахунки симулятора виконуються окремо у браузері.</p>
+          </details>
+        </div>
+      </section>
+      <dialog id="successModal" aria-labelledby="successTitle" aria-describedby="successDescription" class="w-full max-w-lg rounded-3xl border border-line bg-surface p-6 text-ink md:p-8">
+        <p class="text-sm font-semibold text-primary">Перевірку завершено</p>
+        <h2 id="successTitle" class="mt-3 text-2xl font-bold">Дякуємо за повідомлення!</h2>
+        <p id="successDescription" class="mt-4 text-muted">Форма успішно пройшла клієнтську валідацію. Це імітація надсилання: дані не передавалися на сервер.</p>
+        <button id="closeModalBtn" type="button" autofocus class="mt-6 min-h-12 rounded-xl bg-primary px-6 py-3 font-semibold text-background hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus">Закрити</button>
+      </dialog>
+    </main>
+    <footer class="border-t border-line bg-surface">
+<div class="page-footer">
+<div><a class="page-brand" href="index.html"><img src="assets/icons/logo.svg" alt="" width="64" height="48">Потік монет</a><p>Наочне планування бюджету у гривні. Власний темп — зрозуміла ціль.</p></div>
+<nav aria-label="Продукт"><h2>Продукт</h2><a href="simulator.html">Симулятор</a><a href="goals.html">Баночки цілей</a><a href="index.html#features">Можливості</a></nav>
+<nav aria-label="Ресурси"><h2>Ресурси</h2><a href="guide.html">Як це працює</a><a href="contact.html#feedback">Зворотний зв’язок</a><a href="#site-header">Нагору ↑</a></nav>
+<div><h2>Про розрахунки</h2><p>План зберігається в цьому браузері. Прогнози орієнтовні й не є фінансовою порадою.</p><a class="text-primary" href="simulator.html#comparison">Порівняти темпи →</a></div>
+</div><p class="copyright text-muted">© 2026 Потік монет. Навчальний проєкт.</p></footer></body>
+</html>

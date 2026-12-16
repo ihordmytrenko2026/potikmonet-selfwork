@@ -1,0 +1,226 @@
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('assets/vendor/inter-cyrillic.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('assets/vendor/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Лише специфічні правила бренду; layout і адаптивність — Tailwind. */
+:root {
+  --color-background: #090809;
+  --media-max-width: 1200px;
+  --media-radius: 1.5rem;
+  --media-shadow: 0 12px 32px rgb(0 0 0 / 0.16);
+  --media-gap: 1.5rem;
+  --color-primary: #2ecc71;
+  --color-focus: #b39dff;
+  --color-line: #39353f;
+  --color-muted: #a7a4b0;
+  --color-warning: #f5c27a;
+}
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+section[id],
+article[id] {
+  scroll-margin-top: 24px;
+}
+[hidden] {
+  display: none !important;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
+.skip-link {
+  position: absolute;
+  z-index: 40;
+  top: 12px;
+  left: 12px;
+  padding: 12px 24px;
+  background: var(--color-primary);
+  color: var(--color-background);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.chart-grid {
+  fill: none;
+  stroke: var(--color-line);
+}
+.line {
+  fill: none;
+  stroke-width: 3;
+}
+.base {
+  stroke: var(--color-primary);
+}
+.conservative {
+  stroke: var(--color-focus);
+  stroke-dasharray: 10 7;
+}
+.optimistic {
+  stroke: var(--color-warning);
+  stroke-dasharray: 3 5;
+}
+.chart text {
+  fill: var(--color-muted);
+  font:
+    13px Inter,
+    system-ui,
+    sans-serif;
+}
+.chart figcaption {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+.budget-target-line {
+  fill: none;
+  stroke: var(--color-ink, #f5f5f7);
+  stroke-dasharray: 5 4;
+}
+.budget-principal-line,
+.budget-cursor-line {
+  fill: none;
+  stroke: var(--color-muted);
+  stroke-dasharray: 2 4;
+}
+.budget-cursor-line {
+  opacity: 0.6;
+}
+.budget-crossing {
+  fill: var(--color-background);
+  stroke-width: 2;
+  stroke-dasharray: none;
+}
+.budget-scenario {
+  min-width: 0;
+  border-top: 3px solid;
+  overflow-wrap: anywhere;
+}
+.budget-scenario-base {
+  border-color: var(--color-primary);
+}
+.budget-scenario-conservative {
+  border-color: var(--color-focus);
+  border-top-style: dashed;
+}
+.budget-scenario-optimistic {
+  border-color: var(--color-warning);
+  border-top-style: dotted;
+}
+.budget-goal-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.budget-goal-toggle input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+#budget-goal-fields {
+  min-inline-size: 0;
+}
+.budget-field-error {
+  margin-top: 0.375rem;
+  color: #f1a68e;
+  font-size: 0.875rem;
+}
+#budget-form input[aria-invalid="true"] {
+  border-color: #f1a68e;
+}
+progress {
+  border: 0;
+  background: var(--color-line);
+  accent-color: var(--color-primary);
+}
+progress::-webkit-progress-bar {
+  background: var(--color-line);
+}
+progress::-webkit-progress-value {
+  background: var(--color-primary);
+  border-radius: 999px;
+}
+progress::-moz-progress-bar {
+  background: var(--color-primary);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+/* Спільна оболонка вбудованих медіа; сітки й відступи задає Tailwind. */
+.media-frame {
+  overflow: hidden;
+  border-radius: var(--media-radius);
+  box-shadow: var(--media-shadow);
+}
+.media-video {
+  aspect-ratio: 16 / 9;
+}
+.media-map {
+  aspect-ratio: 4 / 3;
+}
+.media-frame iframe {
+  display: block;
+  border: 0;
+}
+
+.landing-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding: 5rem max(1.25rem, calc((100% - 1160px) / 2));
+  background: #090809;
+}
+.landing-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% center;
+}
+.landing-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(9 8 9 / .94), rgb(9 8 9 / .78) 52%, rgb(9 8 9 / .32));
+}
+.landing-hero > div { max-width: 40rem; }
+.landing-hero .text-muted { color: #e2dfe7; }
+#simulator .chart { min-width: 0; margin-inline: 0; }
+#budget-chart { position: static; overflow: hidden; max-width: 100%; }

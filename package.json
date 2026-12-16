@@ -1,0 +1,12 @@
+{
+  "name": "potik-monet",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i ./css/input.css -o ./css/tailwind.css --minify && node scripts/bundle-styles.cjs && node scripts/configure-analytics.cjs",
+    "test": "node tests/validation.test.cjs && node --test tests/budget.test.cjs && node --test tests/catalog.test.cjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

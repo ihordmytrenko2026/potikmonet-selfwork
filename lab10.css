@@ -1,0 +1,120 @@
+.goals-swiper {
+  --swiper-theme-color: #2ECC71;
+}
+
+.goals-swiper:not(.swiper-initialized) {
+  overflow: visible;
+}
+
+.goals-swiper:not(.swiper-initialized) .swiper-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 24px;
+  height: auto;
+}
+
+.goals-swiper .swiper-slide {
+  height: auto;
+}
+
+.goal-card {
+  height: 100%;
+}
+
+.goal-badge {
+  padding: .25rem .6rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+}
+
+.goal-progress {
+  height: .5rem;
+  margin: .8rem 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: var(--color-line);
+}
+
+.goal-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--color-primary);
+}
+
+.goals-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  padding: 1rem .3rem .3rem;
+}
+
+.goals-controls .swiper-pagination {
+  position: static;
+  width: auto;
+}
+
+.goals-controls .swiper-pagination-bullet {
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(circle, var(--color-muted) 0 4px, transparent 4.5px);
+  opacity: .8;
+}
+
+.goals-controls .swiper-pagination-bullet-active {
+  background: radial-gradient(circle, var(--swiper-theme-color) 0 4px, transparent 4.5px);
+  opacity: 1;
+}
+
+.goals-controls .swiper-button-prev,
+.goals-controls .swiper-button-next,
+.goals-autoplay {
+  position: static;
+  min-height: 44px;
+  margin: 0;
+  padding: .35rem .7rem;
+  border: 1px solid var(--color-line);
+  border-radius: .75rem;
+  background: var(--color-background);
+}
+
+.goals-controls .swiper-button-prev,
+.goals-controls .swiper-button-next {
+  width: 44px;
+}
+
+.goals-controls .swiper-button-prev::after,
+.goals-controls .swiper-button-next::after {
+  font-size: 1rem;
+}
+
+.goals-autoplay {
+  font-size: .875rem;
+}
+
+.assets-gallery-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.gallery-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .85rem;
+  text-align: center;
+  cursor: zoom-in;
+}
+
+.gallery-tile:hover {
+  border-color: var(--color-primary);
+}
+
+.hero-typed {
+  display: block;
+  min-height: 1.75em;
+  margin-top: .5em;
+}

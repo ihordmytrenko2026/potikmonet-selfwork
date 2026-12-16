@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/theme.js"></script><meta name="description" content="Порівняй три сценарії накопичення, врахуй цільову суму та складний відсоток.">
+    <meta name="theme-color" content="#090809">
+    <title>Твій план у цифрах | Потік монет</title>
+    <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="site.css">
+    <link rel="canonical" href="https://potikmonet-selfwork.netlify.app/simulator.html"><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Потік монет"><meta property="og:title" content="Твій план у цифрах"><meta property="og:description" content="Порівняй три сценарії накопичення, врахуй цільову суму та складний відсоток."><meta property="og:url" content="https://potikmonet-selfwork.netlify.app/simulator.html"><meta property="og:image" content="https://potikmonet-selfwork.netlify.app/assets/images/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Золоті монети на темному тлі"><meta name="twitter:card" content="summary_large_image"><script src="js/budget.js" defer></script><script src="js/goal-preset.js" defer></script><script src="js/analytics-config.js" defer></script><script src="js/analytics.js" defer></script><script src="js/expense-categories.js" defer></script></head>
+  <body class="bg-background font-sans leading-relaxed text-ink antialiased">
+    <a class="skip-link" href="#main">Перейти до основного вмісту</a>
+    <header id="site-header" class="page-header">
+        <a class="page-brand" href="index.html">
+          <img src="assets/icons/logo.svg" alt="" width="54" height="36"> <span>Потік монет</span>
+        </a>
+        <nav aria-label="Основна навігація"><ul class="page-nav"><li><a href="index.html">Головна</a></li><li><a href="simulator.html" aria-current="page">Симулятор</a></li><li><a href="goals.html">Цілі</a></li><li><a href="guide.html">Довідка</a></li><li><a href="contact.html">Контакти</a></li></ul></nav>
+        <button type="button" id="theme-toggle" class="theme-toggle dark:ring-1 dark:ring-white/30" aria-label="Темна тема" aria-pressed="false"><span aria-hidden="true"></span></button>
+      </header><main tabindex="-1" id="main">
+      <section class="mx-auto max-w-[1200px] px-5 py-10 md:py-12 page-lead" id="simulator" aria-labelledby="simulator-title">
+        <div class="rounded-3xl border border-line bg-surface p-5 sm:p-8">
+          <p class="mb-5 text-sm font-semibold uppercase tracking-wider text-primary">Симулятор</p>
+          <h1 id="simulator-title" class="mb-6 text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Твій план у цифрах</h1>
+          <p class="mb-8 text-muted">
+            Зміни бюджет і перевір, за якого темпу ти досягнеш цілі. Графік оновлюється одразу.
+          </p>
+          <p id="goal-preset-status" role="status" class="text-primary font-semibold"></p>
+<button type="button" hidden id="use-reserve" class="text-primary min-h-11">Розрахувати резерв за моїми витратами × 3 →</button><p id="memory" class="text-sm text-muted mb-6">Зміни зберігаються в цьому браузері. Щоб видалити їх, натисни «Повернути приклад».</p>
+<div class="budget-layout">
+            <form id="budget-form" class="budget-controls" aria-label="Параметри бюджету" novalidate>
+              <div>
+                <label class="mb-2 block text-sm text-muted" for="income">Щомісячний дохід, грн</label><input class="min-h-12 w-full rounded-xl border border-boundary bg-elevated px-4 py-3 font-semibold" id="income" name="income" type="number" min="0" max="10000000" step="100" value="40000" required inputmode="decimal" aria-describedby="budget-income-error">
+                <p id="budget-income-error" class="budget-field-error" hidden></p>
+              </div>
+              <div>
+                <label class="mb-2 block text-sm text-muted" for="expenses">Фіксовані витрати, грн</label><input class="min-h-12 w-full rounded-xl border border-boundary bg-elevated px-4 py-3 font-semibold" id="expenses" name="expenses" type="number" min="0" max="10000000" step="100" value="22000" required inputmode="decimal" aria-describedby="budget-expenses-error">
+                <p id="budget-expenses-error" class="budget-field-error" hidden></p>
+              </div>
+              <div>
+                <label class="mb-2 flex justify-between gap-3 text-sm text-muted" for="saving-rate">Заощадження від залишку
+                  <span class="font-semibold text-ink" id="rate-value">25 %</span></label><input class="budget-range" id="saving-rate" name="saving-rate" type="range" min="0" max="100" value="25" step="1">
+              </div>
+              <div>
+                <label class="mb-2 flex justify-between gap-3 text-sm text-muted" for="months">Горизонт планування
+                  <span class="font-semibold text-ink" id="months-value">12 міс.</span></label><input class="budget-range" id="months" name="months" type="range" min="1" max="60" value="12" step="1">
+              </div>
+              <div class="rounded-xl border border-line bg-elevated p-4">
+                <label class="budget-goal-toggle font-semibold" for="budget-goal-enabled">
+                  <input id="budget-goal-enabled" type="checkbox" class="accent-primary" checked>
+                  Показати ціль на графіку
+                </label>
+                <fieldset id="budget-goal-fields" class="mt-3 grid gap-3" aria-label="Параметри цілі накопичення">
+                  <div>
+                    <label class="mb-2 block text-sm text-muted" for="budget-goal-target">Цільова сума, грн</label>
+                    <input id="budget-goal-target" type="number" min="1" max="10000000" step="1" value="66000" class="min-h-12 w-full rounded-xl border border-boundary bg-background px-4 py-3 font-semibold" inputmode="numeric" aria-describedby="budget-target-error" required>
+                    <p id="budget-target-error" class="budget-field-error" hidden></p>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="rounded-xl border border-line bg-elevated p-4">
+                <label class="budget-goal-toggle font-semibold" for="budget-invest-enabled">
+                  <input id="budget-invest-enabled" type="checkbox" class="accent-primary">
+                  Врахувати інвестиційну дохідність
+                </label>
+                <div id="budget-invest-fields" class="mt-3" hidden>
+                  <label class="mb-2 block text-sm text-muted" for="budget-invest-return">Ефективна річна дохідність, %</label>
+                  <input id="budget-invest-return" type="number" min="-99" max="100" step="0.1" value="8" class="min-h-12 w-full rounded-xl border border-boundary bg-background px-4 py-3 font-semibold" inputmode="decimal" aria-describedby="budget-invest-hint budget-invest-error" required>
+                  <p id="budget-invest-hint" class="mt-2 text-sm text-muted">Дохідність нараховується щомісяця. Внески додаються наприкінці місяця.</p>
+                  <p id="budget-invest-error" class="budget-field-error" hidden></p>
+                </div>
+              </div>
+              <div id="budget-start-fields">
+                <label class="mb-2 block text-sm text-muted" for="budget-goal-saved">Початковий капітал, грн</label>
+                <input id="budget-goal-saved" type="number" min="0" max="10000000" step="1" value="12000" class="min-h-12 w-full rounded-xl border border-boundary bg-elevated px-4 py-3 font-semibold" inputmode="numeric" aria-describedby="budget-saved-error" required>
+                <p id="budget-saved-error" class="budget-field-error" hidden></p>
+              </div>
+              <p id="budget-error" class="text-sm text-error" role="status" hidden></p>
+              <button class="min-h-11 rounded-xl border border-boundary px-4 py-2 text-sm transition-colors hover:bg-elevated" type="reset">
+                Повернути приклад
+              </button>
+            </form>
+            <div class="budget-results">
+              <p class="text-2xl font-semibold text-primary md:text-3xl" role="status" aria-live="polite" aria-atomic="true">
+                <span id="monthly-result">4 500 грн</span>
+                <span class="text-base font-normal text-muted">/ місяць</span>
+              </p>
+              <p class="text-muted" id="calculation">Залишок після витрат 18 000 грн × 25 %</p>
+              <figure class="chart my-6 rounded-xl bg-elevated p-3 sm:p-4">
+                <svg id="budget-chart" viewbox="0 0 640 230" role="img" aria-labelledby="chart-title chart-desc">
+                  <title id="chart-title">Умовні сценарії заощаджень у гривнях</title>
+                  <desc id="chart-desc">Графік накопичень за трьома сценаріями.</desc>
+                  <path id="budget-chart-grid" class="chart-grid"></path>
+                  <path id="budget-chart-target" class="budget-target-line" display="none"></path>
+                  <path id="line-principal" class="budget-principal-line" display="none"></path>
+                  <path id="line-optimistic" class="line optimistic" display="none"></path>
+                  <path id="line-base" class="line base" display="none"></path>
+                  <path id="line-conservative" class="line conservative" display="none"></path>
+                  <circle id="point-optimistic" class="budget-crossing optimistic" r="4" display="none"></circle>
+                  <circle id="point-base" class="budget-crossing base" r="4" display="none"></circle>
+                  <circle id="point-conservative" class="budget-crossing conservative" r="4" display="none"></circle>
+                  <path id="budget-chart-cursor" class="budget-cursor-line" display="none"></path>
+                  <text id="budget-y-0" text-anchor="end"></text>
+                  <text id="budget-y-1" text-anchor="end"></text>
+                  <text id="budget-y-2" text-anchor="end"></text>
+                  <text id="budget-x-0" text-anchor="start"></text>
+                  <text id="budget-x-1" text-anchor="middle"></text>
+                  <text id="budget-x-2" text-anchor="end"></text>
+                </svg>
+                <figcaption>
+                  <span id="budget-chart-mode"></span>
+                </figcaption>
+              </figure>
+              <div id="budget-month-inspector" class="mb-6 rounded-xl border border-line bg-elevated p-4" hidden>
+                <label for="budget-chart-month" class="block text-sm font-semibold">Місяць на графіку</label>
+                <input id="budget-chart-month" type="range" min="0" max="12" value="12" class="budget-range">
+                <p id="budget-month-values" class="text-sm text-muted" role="status" aria-atomic="true"></p>
+              </div>
+              <p id="budget-invest-result" class="mb-6 rounded-xl border border-line bg-elevated p-4 text-sm" role="status" hidden></p>
+              <noscript><p class="mb-6 text-sm text-muted">Увімкни JavaScript, щоб побачити графік і перерахувати план.</p></noscript>
+              <h2 id="comparison" class="text-xl font-semibold">Порівняння темпів</h2><p id="deadline" class="text-muted mb-4"></p><dl class="budget-scenarios mb-6">
+                <div class="budget-scenario budget-scenario-base rounded-xl bg-elevated p-4">
+                  <dt class="text-sm text-muted">Базовий</dt>
+                  <dd>
+                    <span id="base-result" class="block text-lg font-semibold">66 000 грн</span>
+                    <span id="base-detail" class="block text-xs text-muted"></span>
+                  </dd>
+                </div>
+                <div class="budget-scenario budget-scenario-conservative rounded-xl bg-elevated p-4">
+                  <dt class="text-sm text-muted">Консервативний</dt>
+                  <dd>
+                    <span id="conservative-result" class="block text-lg font-semibold">55 200 грн</span>
+                    <span id="conservative-detail" class="block text-xs text-muted"></span>
+                  </dd>
+                </div>
+                <div class="budget-scenario budget-scenario-optimistic rounded-xl bg-elevated p-4">
+                  <dt class="text-sm text-muted">Оптимістичний</dt>
+                  <dd>
+                    <span id="optimistic-result" class="block text-lg font-semibold">76 800 грн</span>
+                    <span id="optimistic-detail" class="block text-xs text-muted"></span>
+                  </dd>
+                </div>
+              </dl>
+              <div id="budget-goal-plan" class="mb-6 rounded-xl border border-line bg-elevated p-4" hidden>
+                <h2 class="text-lg font-semibold">Як вкластися в строк</h2>
+                <div role="status" aria-atomic="true">
+                  <p id="budget-goal-summary" class="mt-2 text-sm text-muted"></p>
+                  <p id="budget-goal-advice" class="mt-2 text-sm"></p>
+                </div>
+                <button id="budget-goal-apply" type="button" class="mt-3 min-h-11 rounded-xl border border-boundary px-4 py-2 text-sm font-semibold hover:bg-surface" hidden></button>
+              </div>
+              <a class="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-primary px-6 py-3 text-center font-semibold text-background transition-colors hover:bg-primary-hover active:bg-primary-active sm:w-auto" href="goals.html#goals">Перейти до цілей</a>
+            </div>
+          </div>
+          <details id="expense-categories" class="expense-panel rounded-3xl border border-line bg-surface p-5">
+            <summary class="font-semibold">Витрати за категоріями</summary>
+            <p class="text-sm text-muted">Вкажи місячні суми, щоб побачити їхні частки в загальних витратах.</p>
+            
+              <div class="expense-row">
+                <label for="cat-housing">Житло та послуги, грн</label>
+                <input id="cat-housing" class="w-full rounded-xl border border-boundary bg-background px-3 py-2"
+                  type="number" min="0" max="10000000" step="100" value="10000" inputmode="numeric"
+                  aria-describedby="expense-categories-status">
+                <input id="cat-housing-range" class="budget-range expense-range" type="range" min="0" max="22000" step="100"
+                  value="10000" aria-label="Житло та послуги, грн — повзунок">
+                <output for="cat-housing" aria-hidden="true">0 %</output>
+              </div>
+              <div class="expense-row">
+                <label for="cat-food">Харчування, грн</label>
+                <input id="cat-food" class="w-full rounded-xl border border-boundary bg-background px-3 py-2"
+                  type="number" min="0" max="10000000" step="100" value="7000" inputmode="numeric"
+                  aria-describedby="expense-categories-status">
+                <input id="cat-food-range" class="budget-range expense-range" type="range" min="0" max="22000" step="100"
+                  value="7000" aria-label="Харчування, грн — повзунок">
+                <output for="cat-food" aria-hidden="true">0 %</output>
+              </div>
+              <div class="expense-row">
+                <label for="cat-transport">Транспорт, грн</label>
+                <input id="cat-transport" class="w-full rounded-xl border border-boundary bg-background px-3 py-2"
+                  type="number" min="0" max="10000000" step="100" value="2000" inputmode="numeric"
+                  aria-describedby="expense-categories-status">
+                <input id="cat-transport-range" class="budget-range expense-range" type="range" min="0" max="22000" step="100"
+                  value="2000" aria-label="Транспорт, грн — повзунок">
+                <output for="cat-transport" aria-hidden="true">0 %</output>
+              </div>
+              <div class="expense-row">
+                <label for="cat-other">Інші витрати, грн</label>
+                <input id="cat-other" class="w-full rounded-xl border border-boundary bg-background px-3 py-2"
+                  type="number" min="0" max="10000000" step="100" value="3000" inputmode="numeric"
+                  aria-describedby="expense-categories-status">
+                <input id="cat-other-range" class="budget-range expense-range" type="range" min="0" max="22000" step="100"
+                  value="3000" aria-label="Інші витрати, грн — повзунок">
+                <output for="cat-other" aria-hidden="true">0 %</output>
+              </div>
+            <p id="expense-categories-status" role="status" class="mt-3 text-sm text-muted"></p>
+            <button type="button" class="mt-3 min-h-12 rounded-xl border border-boundary px-4 py-2 font-semibold">
+              Перенести у фіксовані витрати
+            </button>
+          </details>
+        </div>
+      </section>
+
+      </main>
+    <footer class="border-t border-line bg-surface">
+<div class="page-footer">
+<div><a class="page-brand" href="index.html"><img src="assets/icons/logo.svg" alt="" width="64" height="48">Потік монет</a><p>Наочне планування бюджету у гривні. Власний темп — зрозуміла ціль.</p></div>
+<nav aria-label="Продукт"><h2>Продукт</h2><a href="simulator.html">Симулятор</a><a href="goals.html">Баночки цілей</a><a href="index.html#features">Можливості</a></nav>
+<nav aria-label="Ресурси"><h2>Ресурси</h2><a href="guide.html">Як це працює</a><a href="contact.html#feedback">Зворотний зв’язок</a><a href="#site-header">Нагору ↑</a></nav>
+<div><h2>Про розрахунки</h2><p>План зберігається в цьому браузері. Прогнози орієнтовні й не є фінансовою порадою.</p><a class="text-primary" href="simulator.html#comparison">Порівняти темпи →</a></div>
+</div><p class="copyright text-muted">© 2026 Потік монет. Навчальний проєкт.</p></footer></body>
+</html>
